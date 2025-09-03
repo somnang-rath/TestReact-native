@@ -109,7 +109,7 @@ export default function CartPage() {
               onPress={() =>
                 router.push({
                   pathname: "/payment",
-                  params: { Total: totalPrice },
+                  params: { Total: totalPrice, booleans: "true" },
                 })
               }
             >

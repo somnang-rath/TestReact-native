@@ -2,14 +2,14 @@ import "@/global.css";
 import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { router, Tabs } from "expo-router";
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         tabBarBackground: () => (
           <BlurView
-            intensity={30} // blur level (10 = small, 50 = strong)
+            intensity={50} // blur level (10 = small, 50 = strong)
             tint="light" // light | dark | default
             style={{ flex: 1, borderRadius: 20, overflow: "hidden" }}
           />
@@ -61,7 +61,10 @@ export default function TabLayout() {
         options={{
           title: "Profile",
           headerShown: true,
-
+          headerBackground: () => (
+            <View style={{ flex: 1, backgroundColor: "#2563EB" }} />
+            // <BlurView intensity={50} tint="light" style={{ flex: 1 }} />
+          ),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="person" color={color} size={size} />
           ),

@@ -1,6 +1,7 @@
 // src/screens/HomeScreen.tsx
 import AnimatedMovieCard from "@/components/AnimatedCard";
 import ButtomList from "@/components/ButtomList";
+import SearchInputAnimated from "@/components/SearchInputAnimated";
 import { getProducts, Product, searchProducts } from "@/utils/api";
 import React, { useEffect, useState } from "react";
 import {
@@ -8,7 +9,6 @@ import {
   FlatList,
   Keyboard,
   StyleSheet,
-  TextInput,
   TouchableWithoutFeedback,
   View,
 } from "react-native";
@@ -85,15 +85,12 @@ export default function HomeScreen() {
       accessible={false} // important to allow taps to propagate to children
     >
       <View style={styles.container}>
-        {showSearch && (
-          <TextInput
-            placeholder="Search products..."
-            placeholderTextColor="#888"
-            value={query}
-            onChangeText={handleSearch}
-            style={styles.searchInput}
-          />
-        )}
+        <SearchInputAnimated
+          visible={showSearch}
+          value={query}
+          onChangeText={handleSearch}
+          placeholder="Search products..."
+        />
         <ButtomList handleSearchButton={handleSearchButton} />
         {loading ? (
           <ActivityIndicator

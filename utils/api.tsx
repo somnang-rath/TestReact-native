@@ -38,7 +38,6 @@ export const addToCart = async (
     } else {
       cart.push({ id, name, price, quantity, image });
     }
-    console.log("Cart updated:", cart);
     return cart;
   } catch (err) {
     console.error("Add to cart error:", err);

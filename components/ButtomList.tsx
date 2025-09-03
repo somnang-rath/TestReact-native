@@ -45,7 +45,7 @@ export default function CategoryList({
       <BlurView
         intensity={0} // blur level (10 = small, 50 = strong)
         tint="light" // light | dark | default
-        style={{ flex: 1, overflow: "hidden" }}
+        style={{ flex: 1, overflow: "hidden", marginBottom: 10 }}
       >
         <TouchableOpacity
           style={{ marginRight: 12 }}
@@ -72,7 +72,12 @@ export default function CategoryList({
   };
 
   return (
-    <View style={{ marginVertical: 5 }}>
+    <View
+      style={{
+        marginVertical: 5,
+        paddingHorizontal: 20,
+      }}
+    >
       <FlatList
         data={categories}
         horizontal

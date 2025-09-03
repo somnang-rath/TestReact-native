@@ -103,7 +103,7 @@ export default function ProductDetail() {
           onPress={() =>
             router.push({
               pathname: "/payment",
-              params: { Total: product.price },
+              params: { Total: product.price, booleans: "false" },
             })
           }
         >

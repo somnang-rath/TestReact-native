@@ -13,7 +13,10 @@ import {
 } from "react-native";
 
 export default function Payment() {
-  const { Total } = useLocalSearchParams<{ Total: string }>();
+  const { Total, booleans } = useLocalSearchParams<{
+    Total: string;
+    booleans: string;
+  }>();
   const [cardNumber, setCardNumber] = useState("");
   const [cardHolderName, setCardHolderName] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
@@ -22,9 +25,14 @@ export default function Payment() {
   const handlePayment = () => {
     // Here you can also add logic to process the payment
     if (cardNumber && cardHolderName && expiryDate && cvv) {
-      Alert.alert("Payment Successful", "Your payment has been processed!");
-      router.replace("/");
-      clearCart();
+      if (booleans === "true") {
+        Alert.alert("Payment Successful", "Your payment has been processed!");
+        router.replace("/");
+        clearCart();
+      } else {
+        Alert.alert("Payment Successful", "Your payment has been processed!");
+        router.replace("/");
+      }
     } else {
       Alert.alert("Payment Failed", "Please fill in all fields.");
     }

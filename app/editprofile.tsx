@@ -20,9 +20,8 @@ export default function EditUserProfile() {
 
   const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      mediaTypes: ImagePicker.MediaTypeOptions.Images, // ✅ Use MediaType
       allowsEditing: true,
-      aspect: [1, 1],
       quality: 1,
     });
 
@@ -181,7 +180,7 @@ const styles = StyleSheet.create({
   buttonRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 30,
+    marginTop: 20,
   },
   button: {
     flex: 0.48,
